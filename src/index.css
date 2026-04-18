@@ -1,0 +1,361 @@
+/* ============================================================
+   CipherStack — Premium Cyber-Glassmorphism Design System
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+/* ─── Color Tokens ─── */
+:root {
+  /* Dark Mode Base (Deep, rich environment) */
+  --bg-base:        #070913; 
+  --bg-gradient:    radial-gradient(ellipse at top right, #1f224a 0%, #070913 60%);
+  --grid-color:     rgba(99, 102, 241, 0.05);
+
+  /* Glass Panels */
+  --glass-bg:       rgba(15, 18, 33, 0.65);
+  --glass-border:   rgba(255, 255, 255, 0.08);
+  --glass-hover:    rgba(255, 255, 255, 0.04);
+  --glass-shadow:   0 8px 32px 0 rgba(0, 0, 0, 0.36);
+  --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+
+  /* Inputs & Cards */
+  --surface-bg:     rgba(10, 12, 24, 0.8);
+  --surface-border: rgba(99, 102, 241, 0.15);
+  --surface-border-hover: rgba(99, 102, 241, 0.5);
+
+  /* Text & Accents */
+  --text-primary:   #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted:     #64748b;
+  
+  --accent-base:    #6366f1; /* Indigo */
+  --accent-glow:    rgba(99, 102, 241, 0.4);
+  --accent-light:   #818cf8;
+  
+  --accent-alt:     #a855f7; /* Purple */
+  --accent-alt-glow:rgba(168, 85, 247, 0.6);
+
+  --success-base:   #10b981;
+  --success-glow:   rgba(16, 185, 129, 0.3);
+  
+  --warning-base:   #f59e0b;
+  --error-base:     #ef4444;
+
+  /* Cipher specific color variables */
+  --cipher-blue:   #3b82f6;
+  --cipher-green:  #10b981;
+  --cipher-purple: #a855f7;
+  --cipher-orange: #f97316;
+  --cipher-pink:   #ec4899;
+  --cipher-yellow: #eab308;
+  --cipher-teal:   #14b8a6;
+  --cipher-red:    #ef4444;
+  --cipher-indigo: #6366f1;
+}
+
+[data-theme="light"] {
+  --bg-base:        #f1f5f9;
+  --bg-gradient:    radial-gradient(ellipse at top right, #e2e8f0 0%, #f1f5f9 60%);
+  --grid-color:     rgba(99, 102, 241, 0.05);
+
+  --glass-bg:       rgba(255, 255, 255, 0.7);
+  --glass-border:   rgba(0, 0, 0, 0.06);
+  --glass-hover:    rgba(0, 0, 0, 0.03);
+  --glass-shadow:   0 8px 32px 0 rgba(148, 163, 184, 0.15);
+  --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+
+  --surface-bg:     rgba(255, 255, 255, 0.9);
+  --surface-border: rgba(99, 102, 241, 0.2);
+  --surface-border-hover: rgba(99, 102, 241, 0.5);
+
+  --text-primary:   #0f172a;
+  --text-secondary: #475569;
+  --text-muted:     #94a3b8;
+}
+
+/* ─── Base Reset ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* Base styling for code/mono */
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* ─── Dynamic Background (Applied in App.tsx) ─── */
+.cyber-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--bg-gradient);
+}
+.cyber-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 90%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 90%);
+  opacity: 0.8;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(99,102,241,0.3); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(99,102,241,0.6); }
+
+/* ─── Animations ─── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 10px var(--accent-glow); }
+  50%       { box-shadow: 0 0 25px var(--accent-alt-glow); }
+}
+@keyframes flowLine {
+  to { stroke-dashoffset: -20; }
+}
+@keyframes pulseOpacity {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.animate-fade-in { animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-pulse-glow { animation: pulseGlow 2.5s ease-in-out infinite; }
+.animate-pulse-opacity { animation: pulseOpacity 2s ease-in-out infinite; }
+
+/* ─── Glassmorphism Utilities ─── */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  /* The subtle top highlight makes the glass pop */
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+}
+
+.glass-card {
+  background: var(--surface-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.glass-card:hover {
+  border-color: var(--surface-border-hover);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2), 0 0 0 1px var(--surface-border-hover);
+}
+
+/* ─── Buttons ─── */
+.cs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+}
+.cs-btn:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(50%); }
+
+.cs-btn-primary {
+  background: linear-gradient(135deg, var(--accent-base), var(--accent-alt));
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 4px 12px var(--accent-glow);
+}
+.cs-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 6px 16px var(--accent-alt-glow);
+  background: linear-gradient(135deg, var(--accent-light), var(--accent-alt));
+}
+
+.cs-btn-success {
+  background: linear-gradient(135deg, var(--success-base), #059669);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 4px 12px var(--success-glow);
+}
+.cs-btn-success:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 6px 16px rgba(16, 185, 129, 0.5);
+}
+
+.cs-btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+}
+.cs-btn-ghost:hover:not(:disabled) {
+  background: var(--glass-hover);
+  color: var(--text-primary);
+  border-color: var(--glass-border);
+}
+
+.cs-btn-danger {
+  color: var(--error-base);
+  background: transparent;
+}
+.cs-btn-danger:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.cs-btn-sm {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+/* ─── Inputs ─── */
+.cs-input {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 12px;
+  width: 100%;
+  transition: all 0.2s ease;
+  outline: none;
+}
+[data-theme="light"] .cs-input {
+  background: rgba(255, 255, 255, 0.5);
+}
+.cs-input:focus {
+  border-color: var(--accent-light);
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.cs-textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ─── Layout Grid (App Shell) ─── */
+.app-shell {
+  display: grid;
+  grid-template-rows: 64px 1fr;
+  grid-template-columns: 280px 1fr 340px;
+  grid-template-areas:
+    "topbar topbar topbar"
+    "sidebar pipeline output";
+  height: 100vh;
+  position: relative;
+}
+
+@media (max-width: 1100px) {
+  .app-shell {
+    grid-template-columns: 240px 1fr 280px;
+  }
+}
+
+/* ─── Regions ─── */
+.topbar {
+  grid-area: topbar;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 16px;
+  position: relative;
+}
+.topbar::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--surface-border), transparent);
+}
+
+.sidebar {
+  grid-area: sidebar;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-right: 1px solid var(--glass-border);
+  z-index: 10;
+}
+
+.pipeline-area {
+  grid-area: pipeline;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  z-index: 5;
+}
+
+.output-panel {
+  grid-area: output;
+  border-left: 1px solid var(--glass-border);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Animated Flow Connector ─── */
+.flow-connector-wrapper {
+  position: relative;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -1px 0; /* Tighten up spacing slightly */
+}
+
+.flow-svg {
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 100%;
+}
+/* Static baseline path */
+.flow-path-bg {
+  stroke: var(--surface-border);
+  stroke-width: 2px;
+  fill: none;
+}
+/* Animated glow path */
+.flow-path-animated {
+  stroke: var(--accent-light);
+  stroke-width: 3px;
+  fill: none;
+  stroke-dasharray: 6, 8;
+  animation: flowLine 0.8s linear infinite;
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+.flow-path-animated.decrypt-mode {
+  stroke: var(--success-base);
+  animation-direction: reverse;
+  filter: drop-shadow(0 0 6px var(--success-glow));
+}
