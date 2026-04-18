@@ -57,6 +57,21 @@ export default function App() {
       }}>
         © 2026 mansoobezahra
       </div>
+      <div style={{
+        position: 'fixed',
+        bottom: '12px',
+        right: '12px',
+        fontSize: '10px',
+        color: 'var(--text-muted)',
+        opacity: 0.5,
+        zIndex: 100,
+        pointerEvents: 'none',
+        letterSpacing: '0.05em',
+        textTransform: 'uppercase',
+        fontWeight: 600
+      }}>
+        CipherStack Engine v1.0
+      </div>
     </>
   );
 }
