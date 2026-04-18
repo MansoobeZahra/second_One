@@ -2,7 +2,7 @@
 
 A highly polished, production-ready frontend application where users visually build a cascade encryption pipeline by stacking cipher nodes. Built for the VYRO Hackathon (Frontend Track, Hard difficulty).
 
-## 🚀 Live Output & Execution
+## Live Output & Execution
 This app fulfills ALL challenge requirements:
 - **Minimum 3 Configurable Ciphers:** 6 fully configurable ciphers, plus 3 bonus config-free ciphers.
 - **Round-Trip Correctness:** Every cipher has a verified mathematical inverse. Any text run through `Encrypt` can be run backwards (`Decrypt`) to accurately retrieve the original plaintext — character by character, perfectly preserving cases and punctuation.
@@ -10,7 +10,7 @@ This app fulfills ALL challenge requirements:
 - **Intermediate Visibility:** See exactly what each node received as input and what it produced as output.
 - **Advanced Features Included:** Undo/Redo history, JSON Import/Export, Animated interactions, 5 Loadable Preset Test Cases, Local Dark/Light Theme.
 
-## 🛠 Tech Stack
+## Tech Stack
 - **Framework:** React 18
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS (v4) with custom CSS variables for a rich Dark/Light mode theme.
@@ -18,7 +18,7 @@ This app fulfills ALL challenge requirements:
 - **Drag & Drop:** `@dnd-kit`
 - **Icons:** `lucide-react`
 
-## 📦 Setup Instructions
+## Setup Instructions
 
 1. **Install Dependencies:**
    ```bash
@@ -32,7 +32,7 @@ This app fulfills ALL challenge requirements:
 
 3. Open `http://localhost:5173` in your browser.
 
-## 🗂 Implemented Ciphers
+## Implemented Ciphers
 
 | Cipher Type | Configurable? | Description |
 |---|---|---|
@@ -46,7 +46,7 @@ This app fulfills ALL challenge requirements:
 | **Reverse** | Bonus | Reverses the entire string. Self-inverse. |
 | **ROT13** | Bonus | Rotates each letter exactly 13 positions. Self-inverse. |
 
-## 🧪 Testing the Pipeline Correctness
+## Testing the Pipeline Correctness
 To verify that the reverse-pipeline logic correctly computes inverses for 100% round-trip accuracy, use the **Presets** dropdown at the top.
 
 1. Click **Presets** and select one of the test cases.
@@ -57,7 +57,7 @@ To verify that the reverse-pipeline logic correctly computes inverses for 100% r
 6. Click **Decrypt**.
 7. Scroll to the **Output Panel** — the result will be identical to the original input text.
 
-## 🖥 File Structure Highlights
+## File Structure Highlights
 - `/src/ciphers/`: All pure algorithm functions separated perfectly modularly. `index.ts` is the central cipher registry.
 - `/src/store/pipelineStore.ts`: Global application state, including pipeline execution logic and time-travel history.
 - `/src/components/`: Reusable React components for UI building (TopBar, Sidebar, Pipeline, OutputPanel, etc.).
